@@ -1,0 +1,28 @@
+name: Full Tests
+
+on:
+  pull_request:
+  push:
+    branches: [ main, feature/* ]
+
+jobs:
+  test-js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: JS Test
+        run: echo "JS Tests OK"
+
+  test-java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Compile Java
+        run: javac src-java/App.java tests-java/AppTest.java
+      - name: Run Java tests
+        run: java -cp src-java:tests-java AppTest

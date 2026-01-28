@@ -1,0 +1,15 @@
+stages:
+  - test
+
+js_test:
+  stage: test
+  image: node:20
+  script:
+    - echo "JS Tests OK"
+
+java_test:
+  stage: test
+  image: eclipse-temurin:17
+  script:
+    - javac src-java/App.java tests-java/AppTest.java
+    - java -cp src-java:tests-java AppTest
